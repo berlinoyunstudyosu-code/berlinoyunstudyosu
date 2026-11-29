@@ -10,6 +10,7 @@ import { Partners } from "@/components/Partners";
 import { Players } from "@/components/Players";
 import { UpcomingShows } from "@/components/UpcomingShows";
 import { localizedSite, localePath, translator, type LocaleProps } from "@/content/i18n";
+import { defaultEventVenue, defaultEventArea } from "@/content/site";
 import { getPastEvents, getUpcomingEvents } from "@/lib/events";
 
 export function HomePage({ locale }: LocaleProps) {
@@ -19,6 +20,7 @@ export function HomePage({ locale }: LocaleProps) {
   const events = getUpcomingEvents(siteConfig.events, now);
   const pastEvents = getPastEvents(siteConfig.events, now);
   const event = events[0];
+  const venue = event?.venue ?? defaultEventVenue;
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -41,11 +43,11 @@ export function HomePage({ locale }: LocaleProps) {
             description: event.description,
             location: {
               "@type": "Place",
-              name: "Naunynstraße 63",
+              name: venue.name,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Naunynstraße 63",
-                postalCode: "10997",
+                streetAddress: venue.streetAddress,
+                postalCode: venue.postalCode,
                 addressLocality: "Berlin",
                 addressCountry: "DE",
               },
@@ -77,7 +79,7 @@ export function HomePage({ locale }: LocaleProps) {
         <Contact locale={locale} />
       </main>
       <Footer locale={locale} />
-      {event?.ticketUrl ? <MobileTicketBar locale={locale} ticketUrl={event.ticketUrl} date={event.date} /> : null}
+      {event?.ticketUrl ? <MobileTicketBar locale={locale} ticketUrl={event.ticketUrl} date={event.date} area={event.area ?? defaultEventArea} /> : null}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}

@@ -9,7 +9,12 @@ export type EventItem = {
   note: string;
   ticketUrl: string;
   description: string;
+  area?: string;
+  venue?: EventVenue;
 };
+export type EventVenue = { name: string; streetAddress: string; postalCode: string };
+export const defaultEventArea = "Kreuzberg";
+export const defaultEventVenue: EventVenue = { name: "Naunynstraße 63", streetAddress: "Naunynstraße 63", postalCode: "10997" };
 export type Player = {
   name: string;
   slug: string;
@@ -43,6 +48,20 @@ export const siteConfig = {
     { label: "İletişim", href: "#iletisim" },
   ] satisfies NavItem[],
   events: [
+    {
+      id: "uzun-form-dogaclama-2026-12-16",
+      date: "2026-12-16T19:00:00+01:00",
+      badge: "16 / ARA",
+      title: "Türkçe Uzun Form Doğaçlama",
+      timeLabel: "Çarşamba · 19:00",
+      location: "Friedrichshain · Theatre Pool, Boxhagener Straße 18, 10245 Berlin",
+      note: "Bilet: 21,43 €",
+      ticketUrl: "https://www.eventbrite.com/e/turkce-uzun-form-dogaclama-tickets-2005549513583",
+      description:
+        "Tamamen o akşam, seyircinin önerileriyle doğan uzun form Türkçe doğaçlama gösterisi. Karakterler, sahneler ve hikâye seyircinin gözü önünde ortaya çıkıyor.",
+      area: "Friedrichshain",
+      venue: { name: "Theatre Pool", streetAddress: "Boxhagener Straße 18", postalCode: "10245" },
+    },
     {
       id: "turkce-dogaclama-2026-11-28",
       date: "2026-11-28T19:00:00+01:00",
