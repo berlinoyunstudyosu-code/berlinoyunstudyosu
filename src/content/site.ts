@@ -44,6 +44,18 @@ export const siteConfig = {
   ] satisfies NavItem[],
   events: [
     {
+      id: "turkce-dogaclama-2026-11-28",
+      date: "2026-11-28T19:00:00+01:00",
+      badge: "28 / KAS",
+      title: "Berlin'de Türkçe Doğaçlama Komedi",
+      timeLabel: "Cumartesi · 19:00",
+      location: "Moda Cafe Bar · Berlin",
+      note: "",
+      ticketUrl: "https://www.eventbrite.com/e/berlinde-turkce-dogaclama-komedi-tickets-2005265509118",
+      description:
+        "Seyircinin fikirleriyle o anda doğan Türkçe doğaçlama komedi gösterisi.",
+    },
+    {
       id: "turkce-dogaclama-2026-10-17",
       date: "2026-10-17T20:00:00+02:00",
       badge: "17 / EKİ",
